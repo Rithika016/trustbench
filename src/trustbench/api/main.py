@@ -189,9 +189,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/cases/{case_id}/investigate", response_model=InvestigationReport)
     def investigate_case(
         case_id: str,
-        req: InvestigateRequest = InvestigateRequest(),
+        req: InvestigateRequest | None = None,
         actor: str = Depends(verify_access),
     ) -> InvestigationReport:
+        req = req or InvestigateRequest()
         intake: CaseIntake | None = None
         with session_factory() as db:
             rec = db.get(CaseRecord, case_id)
@@ -322,9 +323,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.post("/evaluations/run")
     def trigger_evaluation(
-        req: EvaluationRunRequest = EvaluationRunRequest(),
+        req: EvaluationRunRequest | None = None,
         actor: str = Depends(verify_access),
     ) -> dict[str, Any]:
+        req = req or EvaluationRunRequest()
         provider = build_provider(
             provider=cfg.model_provider,
             model_name=cfg.default_model,

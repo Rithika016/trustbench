@@ -3,15 +3,13 @@
 from __future__ import annotations
 
 import argparse
-import sys
 from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
 from trustbench.data.generator import save_benchmark
 from trustbench.evaluation.harness import run_benchmark_suite
 from trustbench.llm.providers import DeterministicSimProvider
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> None:

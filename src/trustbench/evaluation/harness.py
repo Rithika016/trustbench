@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import math
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -13,7 +13,7 @@ from trustbench.agents.workflow import SystemVariant, TrustBenchAgent
 from trustbench.data.generator import load_benchmark
 from trustbench.llm.providers import BaseLLMProvider, DeterministicSimProvider
 from trustbench.rag.retriever import HybridPolicyRetriever
-from trustbench.schemas import BenchmarkGoldLabel, CaseIntake, InvestigationReport, ToolTraceEntry
+from trustbench.schemas import BenchmarkGoldLabel, CaseIntake
 from trustbench.tools.registry import InvestigationToolRegistry
 
 ALL_SYSTEM_VARIANTS: tuple[SystemVariant, ...] = (
@@ -229,7 +229,7 @@ def run_benchmark_suite(
     intakes, golds, world = load_benchmark(benchmark_dir, version=benchmark_version)
     selected_systems = systems or list(ALL_SYSTEM_VARIANTS)
     prompts = prompt_versions or ["prompt-v1.0.0"]
-    run_id = f"eval-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
+    run_id = f"eval-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}"
 
     results: list[dict[str, Any]] = []
     for variant in selected_systems:
@@ -260,7 +260,7 @@ def run_benchmark_suite(
 
     payload: dict[str, Any] = {
         "run_id": run_id,
-        "created_at": datetime.now(timezone.utc).isoformat(),
+        "created_at": datetime.now(UTC).isoformat(),
         "benchmark_version": benchmark_version,
         "num_cases": len(intakes),
         "provider_note": (

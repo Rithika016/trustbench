@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 import random
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -54,7 +54,7 @@ _MISLEADING_NOTES = (
 
 
 def _base_time(idx: int) -> datetime:
-    return datetime(2026, 6, 1, 9, 0, 0, tzinfo=timezone.utc) + timedelta(hours=idx * 3)
+    return datetime(2026, 6, 1, 9, 0, 0, tzinfo=UTC) + timedelta(hours=idx * 3)
 
 
 def generate_benchmark(

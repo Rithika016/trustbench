@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field
@@ -59,7 +59,7 @@ class CaseIntake(BaseModel):
     merchant_category: str = Field(..., min_length=2, max_length=32)
     alert_reason: str = Field(..., min_length=3, max_length=512)
     merchant_note: str | None = Field(default=None, max_length=2000)
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 
 class BenchmarkGoldLabel(BaseModel):
@@ -117,7 +117,7 @@ class ToolTraceEntry(BaseModel):
     attempt: int = 1
     result_summary: str
     error_message: str | None = None
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 
 class InvestigationReport(BaseModel):
@@ -157,7 +157,7 @@ class InvestigationReport(BaseModel):
     completion_tokens: int = 0
     estimated_cost_usd: float = 0.0
     retries_used: int = 0
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
     def to_markdown(self) -> str:
         """Render a readable analyst report preserving epistemic separation."""
