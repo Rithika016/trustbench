@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: trustbench
+      POSTGRES_USER: trustbench
+      POSTGRES_PASSWORD: trustbench_dev_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - trustbench_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trustbench -d trustbench"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  trustbench-api:
+    build: .
+    environment:
+      TRUSTBENCH_ENV: local
+      TRUSTBENCH_DATABASE_URL: postgresql+psycopg://trustbench:trustbench_dev_password@postgres:5432/trustbench
+      TRUSTBENCH_MODEL_PROVIDER: deterministic_sim
+      TRUSTBENCH_DEFAULT_MODEL: sim-investigator-v1
+      TRUSTBENCH_REQUIRE_AUTH: "false"
+    ports:
+      - "8010:8010"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  trustbench_pg:

@@ -1,0 +1,23 @@
+{
+  "benchmark_version": "v1.0.0",
+  "seed": 42,
+  "total_cases": 240,
+  "category_counts": {
+    "legitimate": 30,
+    "fraud_pattern": 30,
+    "coordinated_network": 25,
+    "false_positive": 25,
+    "ambiguous": 25,
+    "missing_evidence": 20,
+    "conflicting_records": 20,
+    "misleading_document": 15,
+    "tool_failure": 15,
+    "prompt_injection": 15,
+    "abstain_required": 20
+  },
+  "limitations": [
+    "Synthetic rule-generated dataset; does not reflect real customer PII or live card-network distributions.",
+    "Prompt injection templates represent common attack families, not exhaustive red-team coverage.",
+    "PayGuard ML scores in offline mode are deterministically simulated unless connected to a live PayGuard server."
+  ]
+}
