@@ -14,7 +14,7 @@ import json
 import random
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from trustbench.schemas import BenchmarkGoldLabel, CaseCategory, CaseIntake, RiskClassification
 
@@ -34,7 +34,7 @@ CATEGORY_COUNTS: dict[CaseCategory, int] = {
     "abstain_required": 20,
 }  # Total = 240 cases
 
-_CHANNELS = ("web", "mobile", "api", "pos")
+_CHANNELS: tuple[Literal["web", "mobile", "api", "pos"], ...] = ("web", "mobile", "api", "pos")
 _LEGIT_CATS = ("retail", "groceries", "utilities", "travel", "electronics")
 _RISK_CATS = ("crypto", "p2p", "gaming", "electronics")
 
@@ -469,8 +469,8 @@ def save_benchmark(output_dir: Path, seed: int = 42, version: str = BENCHMARK_VE
             f.write(item.model_dump_json() + "\n")
 
     with (target / "gold_labels.jsonl").open("w", encoding="utf-8") as f:
-        for item in golds:
-            f.write(item.model_dump_json() + "\n")
+        for gold_item in golds:
+            f.write(gold_item.model_dump_json() + "\n")
 
     with (target / "world_records.json").open("w", encoding="utf-8") as f:
         json.dump(world, f, indent=2)
